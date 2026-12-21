@@ -18,7 +18,7 @@ pub const DIRECTIONS: [Direction; 8] = [
     Direction::NorthWest,
 ];
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Hash)]
 pub enum Direction {
     North = 0,
     East = 1,

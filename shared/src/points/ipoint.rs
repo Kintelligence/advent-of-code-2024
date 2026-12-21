@@ -1,7 +1,7 @@
 use core::fmt;
 use std::{
     iter::Sum,
-    ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign},
+    ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign},
 };
 
 use forward_ref::{forward_ref_binop, forward_ref_op_assign};
@@ -35,6 +35,10 @@ impl From<Point> for IPoint {
 impl IPoint {
     pub fn new(x: isize, y: isize) -> Self {
         IPoint { x, y }
+    }
+
+    pub fn zero() -> Self {
+        IPoint { x: 0, y: 0 }
     }
 
     pub fn checked_sub(&self, rhs: Self) -> Option<Self> {
@@ -71,6 +75,21 @@ impl IPoint {
             range: from,
             last_range: to,
         }
+    }
+
+    pub fn dot(&self, other: IPoint) -> isize {
+        self.x * other.x + self.y * other.y
+    }
+
+    pub fn cross(&self, other: IPoint) -> isize {
+        self.x * other.y - self.y * other.x
+    }
+
+    pub fn transform(&self, rhs: (isize, isize, isize, isize)) -> Self {
+        return IPoint::new(
+            self.x * rhs.0 + self.y * rhs.1,
+            self.y * rhs.2 + self.x * rhs.3,
+        );
     }
 }
 
@@ -123,6 +142,14 @@ impl Add for IPoint {
             x: self.x + rhs.x,
             y: self.y + rhs.y,
         }
+    }
+}
+
+impl Neg for IPoint {
+    type Output = IPoint;
+
+    fn neg(self) -> Self::Output {
+        self * -1
     }
 }
 

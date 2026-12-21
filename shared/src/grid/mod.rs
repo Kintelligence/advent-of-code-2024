@@ -2,7 +2,10 @@ use std::ops::Index;
 
 use iterators::*;
 
-use crate::points::{directions::Direction, iline::ILine, ipoint::IPoint, point::Point};
+use crate::{
+    grid::edges::OuterEdges,
+    points::{directions::Direction, iline::ILine, ipoint::IPoint, point::Point},
+};
 
 #[derive(Clone, Debug)]
 pub struct Grid<T> {
@@ -25,7 +28,6 @@ where
 
     pub fn fill_line(&mut self, line: &ILine, fill: T) {
         for point in line.points() {
-            println!("Filling {}", point);
             if let Ok(point) = Point::try_from(point) {
                 self[point] = fill.clone();
             }
@@ -316,6 +318,15 @@ impl<T> Grid<T> {
             current: 0,
         }
     }
+
+    pub fn outer_edges(&self) -> OuterEdges {
+        OuterEdges {
+            direction: Direction::North,
+            height: self.height,
+            width: self.width,
+            i: 0,
+        }
+    }
 }
 
 impl<T> std::ops::Index<Point> for Grid<T> {
@@ -453,6 +464,13 @@ impl Grid<Option<u8>> {
 impl Grid<bool> {
     pub fn print_bool(&self) -> String {
         let mut str = String::new();
+
+        str.push_str("    ");
+        for x in 0..self.width {
+            str.push_str(&format!("{:} ", x % 10));
+        }
+
+        str.push('\n');
         for y in 0..self.height {
             str.push_str(&format!("{:3} ", y % 1000));
             for x in 0..self.width {
@@ -484,6 +502,34 @@ impl Grid<bool> {
     }
 }
 
+impl Grid<char> {
+    pub fn print_char(&self) -> String {
+        let mut str = String::new();
+
+        str.push_str("    ");
+        for x in 0..self.width {
+            str.push_str(&format!("{:} ", x % 10));
+        }
+
+        str.push('\n');
+        for y in 0..self.height {
+            str.push_str(&format!("{:3} ", y % 1000));
+            for x in 0..self.width {
+                str.push(self[Point::new(x, y)]);
+                str.push(' ');
+            }
+            str.push('\n');
+        }
+        str.push_str("    ");
+        for x in 0..self.width {
+            str.push_str(&format!("{:} ", x % 10));
+        }
+
+        str.push('\n');
+        str
+    }
+}
+
 impl<T> Grid<T>
 where
     T: std::fmt::Debug,
@@ -511,4 +557,5 @@ where
     }
 }
 
+pub mod edges;
 pub mod iterators;

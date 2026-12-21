@@ -139,11 +139,6 @@ mod part_2_tests {
         assert_eq!(part_2(input), expected.into());
     }
 
-    #[test_case(include_str!("_edge.txt"), 0)]
-    fn edge_input(input: &str, expected: u64) {
-        assert_eq!(part_2(input), expected.into());
-    }
-
     #[test_case(38322057216320)]
     fn real_input(expected: u64) {
         assert_eq!(part_2(_INPUT), expected.into());

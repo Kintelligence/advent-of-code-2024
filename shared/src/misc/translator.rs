@@ -7,7 +7,7 @@ where
     T: Eq,
 {
     pub map: HashMap<T, usize>,
-    next_id: usize,
+    pub next_id: usize,
 }
 
 impl<T> Translator<T>

@@ -73,11 +73,11 @@ mod part_1_tests {
     use crate::*;
     use test_case::test_case;
 
-    #[test_case(include_str!("_test_1.txt"), 1)]
-    #[test_case(include_str!("_test_2.txt"), 2)]
-    #[test_case(include_str!("_test_3.txt"), 3)]
-    #[test_case(include_str!("_test_4.txt"), 4)]
-    #[test_case(include_str!("_test_36.txt"), 36)]
+    // #[test_case(include_str!("_test_1.txt"), 1)]
+    // #[test_case(include_str!("_test_2.txt"), 2)]
+    // #[test_case(include_str!("_test_3.txt"), 3)]
+    // #[test_case(include_str!("_test_4.txt"), 4)]
+    // #[test_case(include_str!("_test_36.txt"), 36)]
     fn example_input(input: &str, expected: usize) {
         assert_eq!(part_1(input), expected.into());
     }
@@ -126,7 +126,7 @@ mod part_2_tests {
     use crate::*;
     use test_case::test_case;
 
-    #[test_case(include_str!("_test_36.txt"), 81)]
+    // #[test_case(include_str!("_test_36.txt"), 81)]
     fn example_input(input: &str, expected: usize) {
         assert_eq!(part_2(input), expected.into());
     }

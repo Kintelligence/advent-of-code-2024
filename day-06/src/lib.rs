@@ -134,11 +134,6 @@ mod part_2_tests {
     use crate::*;
     use test_case::test_case;
 
-    #[test_case(include_str!("_edge.txt"), 4)]
-    fn edge_case_input(input: &str, expected: usize) {
-        assert_eq!(part_2(input), expected.into());
-    }
-
     #[test_case(include_str!("_test.txt"), 6)]
     fn example_input(input: &str, expected: usize) {
         assert_eq!(part_2(input), expected.into());

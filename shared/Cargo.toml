@@ -1,12 +1,15 @@
 [package]
 name = "shared"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-colored = "2.0.4"
+colored = "3.1.1"
 fxhash = "0.2.1"
 forward_ref = "1.0.0"
+forward_ref_generic = "0.2.1"
+
+[dev-dependencies]
 test-case = "3.3.1"

@@ -19,6 +19,7 @@ pub enum Solution {
     Usize(usize),
     Str(String),
     Point(Point),
+    IPoint(IPoint),
     None,
 }
 
@@ -39,6 +40,7 @@ impl Display for Solution {
             Self::Usize(x) => x.fmt(f),
             Self::Str(x) => x.fmt(f),
             Self::Point(x) => x.fmt(f),
+            Self::IPoint(x) => x.fmt(f),
             Self::None => panic!("Cannot format NOTHING!"),
         }
     }
@@ -49,6 +51,16 @@ macro_rules! impl_from {
         impl From<$type_> for Solution {
             fn from(sol: $type_) -> Self {
                 Self::$kind_(sol)
+            }
+        }
+    };
+}
+
+macro_rules! impl_from_ref {
+    ($type_:ident, $kind_:ident) => {
+        impl From<&$type_> for Solution {
+            fn from(sol: &$type_) -> Self {
+                Self::$kind_(*sol)
             }
         }
     };
@@ -68,6 +80,22 @@ impl_from!(u128, U128);
 impl_from!(usize, Usize);
 impl_from!(String, Str);
 impl_from!(Point, Point);
+impl_from!(IPoint, IPoint);
+
+impl_from_ref!(i8, I8);
+impl_from_ref!(i16, I16);
+impl_from_ref!(i32, I32);
+impl_from_ref!(i64, I64);
+impl_from_ref!(i128, I128);
+impl_from_ref!(isize, Isize);
+impl_from_ref!(u8, U8);
+impl_from_ref!(u16, U16);
+impl_from_ref!(u32, U32);
+impl_from_ref!(u64, U64);
+impl_from_ref!(u128, U128);
+impl_from_ref!(usize, Usize);
+impl_from_ref!(Point, Point);
+impl_from_ref!(IPoint, IPoint);
 
 impl From<&str> for Solution {
     fn from(sol: &str) -> Self {
@@ -75,14 +103,22 @@ impl From<&str> for Solution {
     }
 }
 
-impl<T> From<Option<T>> for Solution {
-    fn from(_value: Option<T>) -> Self {
-        Self::None
+impl<T> From<Option<T>> for Solution
+where
+    T: Into<Solution>,
+{
+    fn from(value: Option<T>) -> Self {
+        match value {
+            Some(inner) => inner.into(),
+            None => Self::None,
+        }
     }
 }
 
 use colored::Colorize;
 use points::point::Point;
+
+use crate::points::ipoint::IPoint;
 
 pub fn execute(f: &dyn Fn(&str) -> Solution, input: &str, day: &str, name: &str) -> Duration {
     let start = Instant::now();
@@ -148,15 +184,20 @@ pub fn day_name(day: u32) -> &'static str {
         18 => "RAM Run",
         19 => "Linen Layout",
         20 => "Race Condition",
-        21 => "Unnamed",
-        22 => "Unnamed",
-        23 => "Unnamed",
-        _ => "Unnamed",
+        21 => "Keypad Conundrum",
+        22 => "Monkey Market",
+        23 => "LAN Party",
+        24 => "Crossed Wires",
+        25 => "Code Chronicle",
+        _ => "Unknown",
     }
 }
 
+pub mod bitmasher;
 pub mod grid;
 pub mod math;
 pub mod misc;
 pub mod parse;
 pub mod points;
+pub mod range;
+pub mod solve;

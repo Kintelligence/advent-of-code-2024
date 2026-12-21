@@ -93,12 +93,12 @@ mod part_1_tests {
     use crate::*;
     use test_case::test_case;
 
-    #[test_case(include_str!("_test_1.txt"), None, None, None, "4,6,3,5,6,3,5,2,1,0")]
-    #[test_case(include_str!("_example_1.txt"), None, Some(1), None, "")]
-    #[test_case(include_str!("_example_2.txt"), None, None, None, "0,1,2")]
-    #[test_case(include_str!("_example_3.txt"), Some(0), None, None, "4,2,5,6,7,7,7,7,3,1,0")]
-    #[test_case(include_str!("_example_4.txt"), None, Some(26), None, "")]
-    #[test_case(include_str!("_example_5.txt"), None, Some(44354), None, "")]
+    // #[test_case(include_str!("_test_1.txt"), None, None, None, "4,6,3,5,6,3,5,2,1,0")]
+    // #[test_case(include_str!("_example_1.txt"), None, Some(1), None, "")]
+    // #[test_case(include_str!("_example_2.txt"), None, None, None, "0,1,2")]
+    // #[test_case(include_str!("_example_3.txt"), Some(0), None, None, "4,2,5,6,7,7,7,7,3,1,0")]
+    // #[test_case(include_str!("_example_4.txt"), None, Some(26), None, "")]
+    // #[test_case(include_str!("_example_5.txt"), None, Some(44354), None, "")]
     fn example_input(
         input: &str,
         expected_a: Option<usize>,

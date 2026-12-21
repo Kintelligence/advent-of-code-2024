@@ -1,4 +1,3 @@
-#![feature(iter_advance_by)]
 use parse::ParsableStrict;
 use shared::*;
 

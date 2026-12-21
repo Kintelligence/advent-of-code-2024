@@ -11,8 +11,60 @@ impl ToDigit for u8 {
     }
 }
 
+pub trait ParseableUpperId: Iterator {
+    fn next_ascii_uppercase_id(&mut self) -> Option<usize>;
+}
+
+impl<T: Iterator<Item = u8>> ParseableUpperId for T {
+    fn next_ascii_uppercase_id(&mut self) -> Option<usize> {
+        let mut id: usize = 0;
+        while let Some(byte) = self.next() {
+            if byte.is_ascii_uppercase() {
+                id = id * 27 + (byte - (b'@')) as usize;
+            } else if id != 0 {
+                return Some(id);
+            }
+        }
+        if id != 0 {
+            return Some(id);
+        }
+        None
+    }
+}
+
+pub trait ParsableNonWhitespaceByte: Iterator {
+    fn next_non_whitespace_byte(&mut self) -> Option<u8>;
+}
+
+impl<T: Iterator<Item = u8>> ParsableNonWhitespaceByte for T {
+    fn next_non_whitespace_byte(&mut self) -> Option<u8> {
+        for byte in self {
+            if byte.is_ascii_whitespace() {
+                continue;
+            }
+
+            return Some(byte);
+        }
+        None
+    }
+}
+
+pub trait ParsableDigit: Iterator {
+    fn next_digit(&mut self) -> Option<u8>;
+}
+
+impl<T: Iterator<Item = u8>> ParsableDigit for T {
+    fn next_digit(&mut self) -> Option<u8> {
+        self.next().and_then(|n| n.to_digit())
+    }
+}
+
 pub trait Parsable<T>: Iterator {
     fn next_number(&mut self) -> Option<T>;
+}
+
+pub trait ParsableWith<T>: Iterator {
+    fn next_number_with(&mut self, start: u8) -> Option<T>;
 }
 
 pub trait ParsableStrict<T>: Iterator {
@@ -24,6 +76,34 @@ macro_rules! parsable_number {
         impl<T: Iterator<Item = u8>> Parsable<$type> for T {
             fn next_number(&mut self) -> Option<$type> {
                 let mut value: Option<$type> = None;
+                for byte in self {
+                    if let Some(digit) = byte.to_digit() {
+                        if let Some(current) = value {
+                            value = Some(current * 10 + digit as $type);
+                        } else {
+                            value = Some(digit as $type);
+                        }
+                    } else if value.is_some() {
+                        return value;
+                    }
+                }
+
+                value
+            }
+        }
+    };
+}
+
+macro_rules! parsable_number_with {
+    ($type:ident) => {
+        impl<T: Iterator<Item = u8>> ParsableWith<$type> for T {
+            fn next_number_with(&mut self, start: u8) -> Option<$type> {
+                let mut value: Option<$type> = None;
+
+                if let Some(digit) = start.to_digit() {
+                    value = Some(digit as $type);
+                }
+
                 for byte in self {
                     if let Some(digit) = byte.to_digit() {
                         if let Some(current) = value {
@@ -87,6 +167,46 @@ macro_rules! parsable_negative_number {
                         negative = true;
                     } else {
                         negative = false;
+                    }
+                }
+
+                if let Some(value) = value {
+                    if negative {
+                        return Some(-value);
+                    }
+                    return Some(value);
+                }
+                None
+            }
+        }
+    };
+}
+
+macro_rules! parsable_negative_number_with {
+    ($type:ident) => {
+        impl<T: Iterator<Item = u8>> ParsableWith<$type> for T {
+            fn next_number_with(&mut self, start: u8) -> Option<$type> {
+                let mut value: Option<$type> = None;
+                let mut negative = false;
+
+                if let Some(digit) = start.to_digit() {
+                    value = Some(digit as $type);
+                } else if start == b'-' {
+                    negative = true;
+                }
+
+                for byte in self {
+                    if let Some(digit) = byte.to_digit() {
+                        if let Some(current) = value {
+                            value = Some(current * 10 + digit as $type);
+                        } else {
+                            value = Some(digit as $type);
+                        }
+                    } else if let Some(value) = value {
+                        if negative {
+                            return Some(-value);
+                        }
+                        return Some(value);
                     }
                 }
 
@@ -219,6 +339,12 @@ parsable_number!(u32);
 parsable_number!(u64);
 parsable_number!(u128);
 parsable_number!(usize);
+parsable_number_with!(u8);
+parsable_number_with!(u16);
+parsable_number_with!(u32);
+parsable_number_with!(u64);
+parsable_number_with!(u128);
+parsable_number_with!(usize);
 parsable_number_strict!(u8);
 parsable_number_strict!(u16);
 parsable_number_strict!(u32);
@@ -235,6 +361,12 @@ parsable_negative_number!(i32);
 parsable_negative_number!(i64);
 parsable_negative_number!(i128);
 parsable_negative_number!(isize);
+parsable_negative_number_with!(i8);
+parsable_negative_number_with!(i16);
+parsable_negative_number_with!(i32);
+parsable_negative_number_with!(i64);
+parsable_negative_number_with!(i128);
+parsable_negative_number_with!(isize);
 parsable_negative_number_strict!(i8);
 parsable_negative_number_strict!(i16);
 parsable_negative_number_strict!(i32);
