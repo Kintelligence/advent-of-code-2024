@@ -19,6 +19,19 @@ day-09 = { path = "../day-09" }
 day-10 = { path = "../day-10" }
 day-11 = { path = "../day-11" }
 day-12 = { path = "../day-12" }
+day-13 = { path = "../day-13" }
+day-14 = { path = "../day-14" }
+day-15 = { path = "../day-15" }
+day-16 = { path = "../day-16" }
+day-17 = { path = "../day-17" }
+day-18 = { path = "../day-18" }
+day-19 = { path = "../day-19" }
+day-20 = { path = "../day-20" }
+day-21 = { path = "../day-21" }
+day-22 = { path = "../day-22" }
+day-23 = { path = "../day-23" }
+day-24 = { path = "../day-24" }
+day-25 = { path = "../day-25" }
 
 [dev-dependencies]
 criterion = { version = "0.8", features = ["html_reports"] }
