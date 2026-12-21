@@ -1,6 +1,7 @@
 /target/debug/**
 /target/release/**
 /target/tmp/**
+/target/flycheck0
 /target/.future-incompat-report.json
 /target/.rustc_info.json
 /target/CACHEDIR.TAG
